@@ -83,11 +83,13 @@ export interface SocialChannel {
   description: string;
 }
 
+const base = import.meta.env.BASE_URL;
+
 export const ASSETS = {
-  portrait: '/assets/aistudio/1757998074917_c0cf1d16.jpg',
-  aucklandStudy: '/src/assets/images/hero_academic_study_1797391402382.jpg',
-  projectFakeJobs: '/src/assets/images/project_fake_jobs_1797391403545.jpg',
-  tutoringStudio: '/src/assets/images/tutoring_maths_studio_1797391404220.jpg',
+  portrait: `${base}assets/aistudio/1757998074917_c0cf1d16.jpg`,
+  aucklandStudy: `${base}src/assets/images/hero_academic_study_1797391402382.jpg`,
+  projectFakeJobs: `${base}src/assets/images/project_fake_jobs_1797391403545.jpg`,
+  tutoringStudio: `${base}src/assets/images/tutoring_maths_studio_1797391404220.jpg`,
 } as const;
 
 export const SOCIAL_CHANNELS: SocialChannel[] = [
