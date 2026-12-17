@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ExperienceEducationSection } from './components/ExperienceEducationSection';
 import { ResearchSection } from './components/ResearchSection';
@@ -44,20 +43,17 @@ export default function App() {
     };
   }, []);
 
-  const activeSectionId = MAGAZINE_FOLIOS[activeFolioIndex]?.id ?? 'top';
-
   return (
-    <div className="min-h-screen bg-[#0B1324] text-[#0B1324]">
-      <Navbar activeSectionId={activeSectionId} />
+    <div className="sd-frame">
       <MagazinePageControls
         activeFolioIndex={activeFolioIndex}
         scrollProgress={scrollProgress}
       />
       <main>
-        <HeroSection />
-        <ExperienceEducationSection />
+        <HeroSection scrollProgress={scrollProgress} />
         <ResearchSection />
         <ProjectsSection />
+        <ExperienceEducationSection />
         <TutoringContactSection />
       </main>
     </div>

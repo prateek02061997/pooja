@@ -3,255 +3,161 @@ import {
   CERTIFICATIONS,
   EDUCATION_ITEMS,
   EXPERIENCE_ITEMS,
+  TECHNICAL_CAPABILITIES,
 } from '../data/profile';
-import { MagazineSpread } from './MagazineChrome';
+import { SpreadSheet } from './MagazineChrome';
 
-type RegionFilter = 'All' | 'New Zealand' | 'India';
+const INDEX_ENTRIES = [
+  { label: 'Applied Mathematics & Fuzzy Logic', page: '04' },
+  { label: 'Reliability Theory & Risk Analysis', page: '04' },
+  { label: 'Python, SQL, R & MATLAB', page: '06' },
+  { label: 'Scikit-learn & Predictive Modeling', page: '07' },
+  { label: 'Natural Language Processing (NLP)', page: '07' },
+  { label: 'NumPy, Pandas & Data Visualization', page: '08' },
+  { label: 'Statistical Modelling & Hypothesis Testing', page: '08' },
+  { label: 'Linear Algebra, Calculus & Differential Eq.', page: '09' },
+  { label: 'NCEA, Cambridge & IB Tuition', page: '09' },
+  { label: 'University Dissertation Supervision', page: '12' },
+];
 
 export function ExperienceEducationSection() {
-  const [regionFilter, setRegionFilter] = useState<RegionFilter>('All');
-
-  const filteredExperience =
-    regionFilter === 'All'
-      ? EXPERIENCE_ITEMS
-      : EXPERIENCE_ITEMS.filter((item) => item.region === regionFilter);
+  const [expandedRole, setExpandedRole] = useState<string | null>(null);
 
   return (
     <>
-      {/* Folio 02: Editorial Essay & Teaching Philosophy */}
-      <MagazineSpread
-        id="about"
-        folioNumber="02"
-        folioLabel="The Profile · Biography & Philosophy"
-        tone="paper"
-        zIndexClass="z-20"
-      >
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Left Margin Column: Chapter Title & Marginalia */}
-            <div className="lg:col-span-4 space-y-6">
-              <div>
-                <p className="text-xs font-semibold tracking-wide text-[#9A7532]">
-                  Editorial Feature
-                </p>
-                <h2 className="mt-2 font-serif text-4xl sm:text-[2.75rem] leading-[1.08] font-semibold tracking-tight text-[#0B1324]">
-                  From mathematical theory to applied engineering.
-                </h2>
-              </div>
-
-              <div className="pt-5 border-t border-[#DDD5C7] space-y-4 text-xs text-[#5C6470]">
-                <div>
-                  <p className="font-semibold text-[#0B1324]">Current Appointment</p>
-                  <p className="mt-0.5 leading-relaxed">
-                    Lecturer in Software Engineering &amp; AI Facilitator, Media Design School at
-                    Strayer
-                  </p>
-                </div>
-                <div>
-                  <p className="font-semibold text-[#0B1324]">Doctoral Recognition</p>
-                  <p className="mt-0.5 leading-relaxed">
-                    PhD in Applied Mathematics recognized at NZQA Level 10
-                  </p>
-                </div>
-                <div>
-                  <p className="font-semibold text-[#0B1324]">Independent Practice</p>
-                  <p className="mt-0.5 leading-relaxed">
-                    Founder, Universal Maths Truth (Auckland &amp; online)
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Main Reading Column: Essay with Drop Cap & Pull Quote */}
-            <div className="lg:col-span-8 space-y-6 text-[16px] leading-[1.85] text-[#2B3444] max-w-[68ch]">
-              <p className="editorial-dropcap">
-                In my role as a Lecturer in Software Engineering at Media Design School at Strayer
-                in Auckland, I support students in understanding core artificial intelligence and
-                machine learning concepts and applying them through practical coding and structured
-                problem solving. I provide guidance on assignments, clarify mathematically demanding
-                topics, and offer constructive feedback that builds both technical mastery and
-                lasting academic confidence.
-              </p>
-
-              {/* Magazine Pull Quote bounded strictly by delicate top and bottom hairlines */}
-              <figure className="my-8 py-6 border-t border-b border-[#D8CFC0]">
-                <blockquote className="font-serif italic text-2xl sm:text-[1.75rem] leading-[1.35] text-[#0B1324]">
-                  “Applying mathematics to real life situations and demonstrating multiple distinct
-                  approaches to the same problem makes complex ideas clear and rewarding for every
-                  learner.”
-                </blockquote>
-                <figcaption className="mt-3 text-xs font-medium text-[#9A7532]">
-                  Dr. Pooja Dhiman · Teaching Philosophy
-                </figcaption>
-              </figure>
-
-              <p>
-                My career spans over 15 years of teaching and tutoring, including more than eight
-                years of university lecturing, Research Coordinator service, and supervision of
-                undergraduate and postgraduate projects and dissertations in mathematics,
-                statistics, and data science.
-              </p>
-
-              <p>
-                Grounded in a PhD in Applied Mathematics recognized at NZQA Level 10 and certified
-                in Data Science and Artificial Intelligence (CDSAIP), my technical practice spans
-                mathematics, statistics, probability, reliability theory, fuzzy logic, statistical
-                modelling, differential equations, Python, SQL, R, Excel, MATLAB, predictive
-                modeling, and NLP.
-              </p>
-            </div>
-          </div>
-        </div>
-      </MagazineSpread>
-
-      {/* Folio 03: Academic Career & Education Ledger */}
-      <MagazineSpread
-        id="experience"
-        folioNumber="03"
-        folioLabel="Academic Career & Credentials"
-        tone="white"
-        zIndexClass="z-30"
-      >
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E3DDD3]">
+      {/* Pages 10–11: Spread Signature Dotted-Leader Index */}
+      <div className="px-3 sm:px-6 lg:px-10 py-6 lg:py-10">
+        <SpreadSheet id="index" gutter={false} className="sd-feat max-w-[1240px] mx-auto p-6 sm:p-10 lg:p-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#d9d0c2]">
             <div>
-              <p className="text-xs font-semibold tracking-wide text-[#9A7532]">
-                Chronological Ledger
-              </p>
-              <h2 className="mt-2 font-serif text-4xl sm:text-[2.75rem] leading-[1.08] font-semibold tracking-tight text-[#0B1324]">
-                Teaching across New Zealand &amp; India
+              <p className="sd-kick">Index · Core Disciplines &amp; Technical Stack</p>
+              <h2 className="mt-2 font-serif font-extrabold text-[clamp(2.2rem,5vw,4rem)] leading-[0.95] tracking-[-0.03em] text-[#1a1714]">
+                Skills &amp; Specializations
               </h2>
             </div>
-
-            <div
-              role="group"
-              aria-label="Filter career timeline by region"
-              className="inline-flex items-center gap-1 p-1 bg-[#F3EFE7] rounded-md self-start md:self-auto"
-            >
-              {(['All', 'New Zealand', 'India'] as const).map((region) => {
-                const active = regionFilter === region;
-                return (
-                  <button
-                    key={region}
-                    type="button"
-                    onClick={() => setRegionFilter(region)}
-                    aria-pressed={active}
-                    className={`px-3.5 py-1.5 text-xs font-medium rounded transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                      active
-                        ? 'bg-[#0B1324] text-white shadow-xs'
-                        : 'text-[#475569] hover:text-[#0B1324]'
-                    }`}
-                  >
-                    {region === 'All' ? 'All Roles' : region}
-                  </button>
-                );
-              })}
-            </div>
+            <span className="sd-folio">Pages 08–09 · Reference Index</span>
           </div>
 
-          <div className="divide-y divide-[#E3DDD3]">
-            {filteredExperience.map((item) => (
-              <article
-                key={item.id}
-                className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10"
-              >
-                <div className="lg:col-span-3 space-y-1">
-                  <p className="font-mono text-xs font-medium text-[#0B1324] tabular-figures">
-                    {item.period}
-                  </p>
-                  <p className="text-xs text-[#5C6470]">
-                    {item.location} · {item.region}
-                  </p>
-                </div>
+          {/* 2-Column Dotted Leader Index */}
+          <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+            {INDEX_ENTRIES.map((entry) => (
+              <li key={entry.label} className="flex items-baseline gap-3">
+                <span className="font-serif text-lg sm:text-xl font-bold text-[#1a1714] shrink-0">
+                  {entry.label}
+                </span>
+                <i className="sd-leader" aria-hidden="true" />
+                <span className="font-mono text-xs sm:text-sm font-semibold text-[#2563eb] tabular-figures shrink-0">
+                  {entry.page}
+                </span>
+              </li>
+            ))}
+          </ul>
 
-                <div className="lg:col-span-9 space-y-3">
-                  <div>
-                    <h3 className="font-serif text-2xl font-semibold text-[#0B1324] leading-snug">
-                      {item.role}
-                    </h3>
-                    <p className="text-sm font-medium text-[#9A7532] mt-0.5">{item.organization}</p>
-                  </div>
-
-                  <p className="text-sm leading-[1.75] text-[#475569] max-w-[70ch]">
-                    {item.summary}
-                  </p>
-
-                  <ul className="space-y-1.5 pt-1 text-sm text-[#334155]">
-                    {item.highlights.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5 leading-relaxed">
-                        <span
-                          aria-hidden="true"
-                          className="text-[#9A7532] select-none leading-relaxed font-semibold"
-                        >
-                          ·
-                        </span>
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
+          {/* Full Technical Capabilities Matrix */}
+          <div className="mt-10 pt-8 border-t border-[#d9d0c2] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {TECHNICAL_CAPABILITIES.map((group) => (
+              <div key={group.category}>
+                <h3 className="sd-folio text-[#1a1714] pb-2 border-b border-[#d9d0c2]">
+                  {group.category}
+                </h3>
+                <p className="mt-3 text-sm leading-[1.65] text-[#3f3934]">
+                  {group.items.join(' · ')}
+                </p>
+              </div>
             ))}
           </div>
+        </SpreadSheet>
+      </div>
 
-          {/* Education & Qualifications Directory */}
-          <div className="mt-14 pt-12 border-t border-[#D8CFC0] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-            <div className="lg:col-span-4">
-              <p className="text-xs font-semibold tracking-wide text-[#9A7532]">
-                Academic Qualifications
-              </p>
-              <h3 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#0B1324]">
-                Degrees &amp; Certifications
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#5C6470]">
-                Doctoral training in applied mathematics complemented by accredited postgraduate
-                certification in data science and artificial intelligence.
-              </p>
+      {/* Pages 12–13: Masthead — Experience & Education */}
+      <div className="px-3 sm:px-6 lg:px-10 py-6 lg:py-10">
+        <SpreadSheet id="experience" gutter={false} className="sd-feat max-w-[1240px] mx-auto p-6 sm:p-10 lg:p-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#d9d0c2]">
+            <div>
+              <p className="sd-kick">Masthead · Academic &amp; Teaching Career</p>
+              <h2 className="mt-2 font-serif font-extrabold text-[clamp(2.2rem,5vw,4rem)] leading-[0.95] tracking-[-0.03em] text-[#1a1714]">
+                Experience &amp; Credentials
+              </h2>
             </div>
+            <span className="sd-folio">Pages 10–11 · New Zealand &amp; India</span>
+          </div>
 
+          {/* Career Masthead Grid (3px double top rule per Spread template) */}
+          <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-8">
+            {EXPERIENCE_ITEMS.map((item) => {
+              const isOpen = expandedRole === item.id;
+              return (
+                <li key={item.id} className="sd-masthead-card flex flex-col justify-between gap-3">
+                  <div>
+                    <p className="sd-folio text-[#2563eb]">{item.period}</p>
+                    <h3 className="mt-2 font-serif text-xl font-bold leading-[1.15] text-[#1a1714]">
+                      {item.role}
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold text-[#75695e]">
+                      {item.organization} · {item.location}
+                    </p>
+                    <p className="mt-2.5 text-sm leading-[1.6] text-[#3f3934]">{item.summary}</p>
+
+                    {isOpen && (
+                      <ul className="mt-3 pt-3 border-t border-[#d9d0c2] space-y-1.5 text-xs leading-[1.55] text-[#3f3934]">
+                        {item.highlights.map((h) => (
+                          <li key={h}>• {h}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  {item.highlights.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setExpandedRole(isOpen ? null : item.id)}
+                      className="self-start text-xs font-semibold text-[#1a1714] underline decoration-[#2563eb] underline-offset-4 hover:text-[#2563eb] cursor-pointer"
+                    >
+                      {isOpen ? 'Hide details' : 'View details'}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Education & Certifications Band */}
+          <div className="mt-12 pt-8 border-t-2 border-[#1a1714] grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-8">
-              <div className="divide-y divide-[#E3DDD3] border-t border-b border-[#E3DDD3]">
+              <p className="sd-kick mb-5">Academic Degrees &amp; Qualifications</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {EDUCATION_ITEMS.map((edu) => (
-                  <div
-                    key={edu.id}
-                    className="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6"
-                  >
-                    <div>
-                      <h4 className="font-serif text-xl font-semibold text-[#0B1324]">
-                        {edu.degree}
-                      </h4>
-                      <p className="text-sm text-[#475569] mt-0.5">{edu.institution}</p>
-                      <p className="text-xs text-[#5C6470] mt-1">
-                        {edu.location}
-                        {edu.distinction ? ` · ${edu.distinction}` : ''}
+                  <div key={edu.id} className="sd-masthead-card">
+                    <p className="sd-folio">{edu.period}</p>
+                    <h3 className="mt-1.5 font-serif text-lg font-bold leading-snug text-[#1a1714]">
+                      {edu.degree}
+                    </h3>
+                    <p className="mt-1 text-xs font-medium text-[#75695e]">
+                      {edu.institution} · {edu.location}
+                    </p>
+                    {edu.distinction && (
+                      <p className="mt-1.5 text-xs font-semibold text-[#2563eb]">
+                        {edu.distinction}
                       </p>
-                    </div>
-                    <span className="font-mono text-xs text-[#5C6470] tabular-figures whitespace-nowrap shrink-0">
-                      {edu.period}
-                    </span>
+                    )}
                   </div>
                 ))}
               </div>
+            </div>
 
-              <div className="mt-8">
-                <h4 className="text-xs font-semibold text-[#0B1324] mb-3">
-                  Technical Certifications
-                </h4>
-                <ul className="space-y-2 text-sm text-[#475569]">
-                  {CERTIFICATIONS.map((cert) => (
-                    <li key={cert} className="flex items-start gap-2.5">
-                      <span aria-hidden="true" className="text-[#9A7532] font-semibold">
-                        ·
-                      </span>
-                      <span>{cert}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="lg:col-span-4 bg-[#f3ede2] border border-[#d9d0c2] p-5 sm:p-6">
+              <p className="sd-kick">Certifications</p>
+              <ul className="mt-4 divide-y divide-[#d9d0c2] text-xs sm:text-sm leading-relaxed text-[#3f3934]">
+                {CERTIFICATIONS.map((cert) => (
+                  <li key={cert} className="py-2.5 first:pt-0 last:pb-0">
+                    {cert}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
-      </MagazineSpread>
+        </SpreadSheet>
+      </div>
     </>
   );
 }
